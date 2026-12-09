@@ -24,6 +24,7 @@ Every external destination linked from the reference pages, checked 9 December 2
 - [how to upload a new version of a PDF](https://support.google.com/drive/answer/2409045) (Share a PDF)
 - [the DocSend page-by-page activity report](https://help.dropbox.com/share/dropbox-docsend-documents-activity-tab) (Share a PDF)
 - [visitor email and password settings for Spaces](https://help.dropbox.com/share/dropbox-docsend-link-settings-in-spaces) (Share a PDF)
+- [Batch File Renamer](https://batchfilerenamer.app/) (Overview, Rename files)
 - [Command Prompt ren](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ren) (Rename files)
 - [Finder](https://support.apple.com/guide/mac-help/rename-files-folders-and-disks-on-mac-mchlp1144/26/mac/26) (Rename files)
 - [PowerShell Rename-Item](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/rename-item?view=powershell-5.1) (Rename files)
