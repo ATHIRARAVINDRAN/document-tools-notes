@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Markdown on a Mac | Document tools notes</title>
+  <meta name="description" content="Open a .md file on macOS, compare preview and editing options, and repair broken tables, nested fences and missing images in pasted chat output.">
+  <link rel="canonical" href="https://athiraravindran.github.io/document-tools-notes/markdown-on-mac.html">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Open Markdown on a Mac", "url": "https://athiraravindran.github.io/document-tools-notes/markdown-on-mac.html", "description": "Open a .md file on macOS, compare preview and editing options, and repair broken tables, nested fences and missing images in pasted chat output.", "inLanguage": "en", "dateModified": "2026-12-09"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <div class="masthead">
+    <a class="site-name" href="index.html">Document tools notes</a>
+    <nav aria-label="Site navigation">
+      <a href="index.html">Overview</a>
+<a href="share-pdf-as-link.html">Share a PDF</a>
+<a href="rename-files-automatically.html">Rename files</a>
+<a href="markdown-on-mac.html" aria-current="page">Markdown on Mac</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<h1>Open Markdown on a Mac</h1>
+<p class="lead">A .md file contains text. Open the source when you need to repair punctuation, or use a rendered preview to check what a reader will see.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Markdown viewing and editing options, checked 9 December 2026">
+  <table>
+    <caption>Markdown viewing and editing options, checked 9 December 2026</caption>
+    <thead><tr><th scope="col">Option</th><th scope="col">How to open the file</th><th scope="col">What to check</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="https://macmarkdownviewer.app/">Mac Markdown Viewer</a></th><td>Open a .md file in the Mac app or paste the text into its editor.</td><td>Renders headings, tables and code. The app can repair malformed fences and uneven tables in its working copy. Review the result before saving.</td></tr>
+      <tr><th scope="row"><a href="https://support.apple.com/guide/mac-help/preview-a-file-mh14119/26/mac/26">Quick Look</a></th><td>Select the file in Finder and press the Space bar. Press it again to close.</td><td>Use it for a quick inspection. If your Mac shows source text or a file icon, open the file in a Markdown editor for a rendered preview.</td></tr>
+      <tr><th scope="row"><a href="https://support.apple.com/guide/textedit/create-open-and-convert-documents-txtee6663a0e/1.20/mac/26">TextEdit</a></th><td>Choose File then Open and select the .md file. Use plain text when creating a file.</td><td>Inspect literal punctuation such as backticks and pipes. Keep the .md extension when saving.</td></tr>
+      <tr><th scope="row"><a href="https://code.visualstudio.com/docs/languages/markdown">Visual Studio Code</a></th><td>Open the file and press Shift-Command-V for the preview. For a side-by-side view, press Command-K, then V.</td><td>Edit the raw text with a live preview beside it to see exactly which change fixes the layout.</td></tr>
+    </tbody>
+  </table>
+</div>
+<h2>Repair Markdown copied from chat</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Symptoms, source checks and small repairs">
+  <table>
+    <caption>Symptoms, source checks and small repairs</caption>
+    <thead><tr><th scope="col">Preview symptom</th><th scope="col">Look for this in the source</th><th scope="col">Repair</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The entire answer looks like code.</th><td>The first line is <code>```markdown</code> and a matching fence encloses headings, paragraphs and tables.</td><td>If those outer fences were only for copying the answer, remove the first and last fence lines. Keep any fences that belong to actual examples.</td></tr>
+      <tr><th scope="row">Everything after a code sample is monospace.</th><td>A code block opens with three backticks and has no closing fence.</td><td>After the last intended code line, add a fence of the same character at least as long as the opening fence.</td></tr>
+      <tr><th scope="row">An example ends in the middle.</th><td>An outer three-backtick example contains a line of three backticks that closes it early.</td><td>To show an inner triple fence literally, wrap the whole example with four backticks on each outer fence line.</td></tr>
+      <tr><th scope="row">A table appears as ordinary lines.</th><td>The header has three cells but the divider has two, or the table runs straight on from the preceding paragraph.</td><td>Add a blank line before the table and use one divider cell per header, for example <code>| --- | --- | --- |</code> for three columns.</td></tr>
+      <tr><th scope="row">Data moves into the wrong column.</th><td>A literal pipe in a cell is being read as a column boundary.</td><td>In a GitHub-style table, write <code>A \| B</code> to display a pipe between A and B in one cell.</td></tr>
+      <tr><th scope="row">A picture is missing.</th><td>The image still refers to a temporary file from the chat rather than an image shipped with the .md file.</td><td>Save the actual image next to the document and use a relative reference such as <code>![Press sheet](press-sheet.png)</code>. Check both files are included when sharing.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>See the <a href="https://github.github.com/gfm/#fenced-code-blocks">GitHub Flavored Markdown rules for code fences</a> and <a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables">GitHub’s guide to table dividers and literal pipes</a>.</p>
+</main>
+<footer><p>Reference notes, last checked 9 December 2026. Some of the tools listed are built by the maintainer of these notes.</p></footer>
+</body>
+</html>

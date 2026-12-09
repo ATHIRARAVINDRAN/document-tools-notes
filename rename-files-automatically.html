@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rename files automatically | Document tools notes</title>
+  <meta name="description" content="File naming patterns for receipts, invoices, scans and photos, with examples, collision checks and batch rename options on Mac and Windows.">
+  <link rel="canonical" href="https://athiraravindran.github.io/document-tools-notes/rename-files-automatically.html">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Rename files automatically", "url": "https://athiraravindran.github.io/document-tools-notes/rename-files-automatically.html", "description": "File naming patterns for receipts, invoices, scans and photos, with examples, collision checks and batch rename options on Mac and Windows.", "inLanguage": "en", "dateModified": "2026-12-09"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <div class="masthead">
+    <a class="site-name" href="index.html">Document tools notes</a>
+    <nav aria-label="Site navigation">
+      <a href="index.html">Overview</a>
+<a href="share-pdf-as-link.html">Share a PDF</a>
+<a href="rename-files-automatically.html" aria-current="page">Rename files</a>
+<a href="markdown-on-mac.html">Markdown on Mac</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<h1>Rename files automatically</h1>
+<p class="lead">Pick the fields that distinguish two files in the same folder. Decide which date belongs in the name, where a sequence starts and how to handle a duplicate before renaming the batch.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Example naming conventions">
+  <table>
+    <caption>Example naming conventions</caption>
+    <thead><tr><th scope="col">File type</th><th scope="col">Pattern</th><th scope="col">Example filename</th><th scope="col">Which value to use</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Receipt</th><td><code>YYYYMMDD_vendor_receipt-ID.ext</code></td><td><code>20261209_larch_receipt-0142.pdf</code></td><td>Use the transaction date and the receipt number shown on the document. If there is no number, assign a sequence within the date and vendor.</td></tr>
+      <tr><th scope="row">Invoice</th><td><code>YYYYMMDD_issuer_invoice-ID.ext</code></td><td><code>20261201_larch_invoice-0042.pdf</code></td><td>Use the issue date. Carry over the issuer’s invoice number, including leading zeros. Keep a credit note distinguishable from an invoice.</td></tr>
+      <tr><th scope="row">Scan</th><td><code>collection_item_pNNN.ext</code></td><td><code>minutes_20261209_p003.tif</code></td><td>Number the page within the item. A three-digit field accommodates pages 001 through 999. For a single multipage PDF, omit the page suffix.</td></tr>
+      <tr><th scope="row">Photo</th><td><code>YYYYMMDD_HHMMSS_subject_NNN.ext</code></td><td><code>20261209_143012_press_002.jpg</code></td><td>Use capture time if known. Keep a sequence for photos taken during the same second. Use one time convention for the batch.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>These are example house conventions. The <a href="https://www.archives.gov/files/preservation/formats/pdf/naming-and-organizing-files.pdf">National Archives file naming guide (PDF)</a> recommends fixed-position fields, date-first names when chronology matters and zero padding sized for the expected sequence.</p>
+<h2>Batch rename options</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Renaming tools and how to check their output, checked 9 December 2026">
+  <table>
+    <caption>Renaming tools and how to check their output, checked 9 December 2026</caption>
+    <thead><tr><th scope="col">Tool</th><th scope="col">Runs in</th><th scope="col">What supplies the new name</th><th scope="col">Check before applying</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ren">Command Prompt ren</a></th><td>Windows</td><td>Existing filename or wildcard. For JPEG files with a .jpeg suffix, <code>ren *.jpeg *.jpg</code> changes the suffix in the current folder.</td><td>Check for an existing .jpg with the same base name. The destination name must be unique.</td></tr>
+      <tr><th scope="row"><a href="https://support.apple.com/guide/mac-help/rename-files-folders-and-disks-on-mac-mchlp1144/26/mac/26">Finder</a></th><td>macOS</td><td>Select multiple files, choose Rename, then replace text, add text or build a name with an index, counter or date.</td><td>Set the starting number and its position. Check the example and which files you selected.</td></tr>
+      <tr><th scope="row"><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/rename-item?view=powershell-5.1">PowerShell Rename-Item</a></th><td>Windows PowerShell</td><td>A script can calculate each name from the original. A regular expression can replace a prefix while preserving the rest of the name.</td><td>Run with <code>-WhatIf</code> to inspect the proposed operations. Check for duplicate destinations before applying.</td></tr>
+      <tr><th scope="row"><a href="https://www.smartfilerenamer.com/">SmartFileRenamer</a></th><td>Web service</td><td>Upload a batch. The service reads document contents on its servers and proposes names, including for PDFs and image files.</td><td>Compare the proposed date and identifiers with the document, then download the renamed file.</td></tr>
+    </tbody>
+  </table>
+</div>
+<h2>Preview a prefix change</h2>
+<p>In Windows PowerShell, run this from the selected folder to preview changing <code>scan_0042.pdf</code> to <code>archive_0042.pdf</code>. The filter selects PDF filenames beginning with the prefix. The replacement acts only at the beginning of each name.</p>
+<pre><code>Get-ChildItem -File -Filter "scan_*.pdf" |
+  Rename-Item -NewName { $_.Name -replace "^scan_", "archive_" } -WhatIf</code></pre>
+<p>Check the output against files already named <code>archive_*.pdf</code>. After reviewing the preview and resolving any conflicts, remove <code>-WhatIf</code> to apply the change.</p>
+</main>
+<footer><p>Reference notes, last checked 9 December 2026. Some of the tools listed are built by the maintainer of these notes.</p></footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://athiraravindran.github.io/document-tools-notes/sitemap.xml

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document tools reference | Document tools notes</title>
+  <meta name="description" content="A working index of PDF sharing controls, file naming conventions and Markdown fixes, with example decisions for everyday document handling.">
+  <link rel="canonical" href="https://athiraravindran.github.io/document-tools-notes/index.html">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Document tools reference", "url": "https://athiraravindran.github.io/document-tools-notes/index.html", "description": "A working index of PDF sharing controls, file naming conventions and Markdown fixes, with example decisions for everyday document handling.", "inLanguage": "en", "dateModified": "2026-12-09"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <div class="masthead">
+    <a class="site-name" href="index.html">Document tools notes</a>
+    <nav aria-label="Site navigation">
+      <a href="index.html" aria-current="page">Overview</a>
+<a href="share-pdf-as-link.html">Share a PDF</a>
+<a href="rename-files-automatically.html">Rename files</a>
+<a href="markdown-on-mac.html">Markdown on Mac</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<h1>Document tools reference</h1>
+<p class="lead">Use these notes when a file needs an address that survives revisions, a name that sorts predictably, or a readable preview before you send it.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Three document tasks and a check for each">
+  <table>
+    <caption>Three document tasks and a check for each</caption>
+    <thead><tr><th scope="col">Task</th><th scope="col">Example to work through</th><th scope="col">Check the result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="share-pdf-as-link.html">Share a PDF as a link</a></th><td>A menu changes on Friday, but its printed QR code must keep working.</td><td>Replace the PDF behind the link. Scan the original code from a signed-out browser and look for Friday’s revision.</td></tr>
+      <tr><th scope="row"><a href="rename-files-automatically.html">Rename files automatically</a></th><td>Two receipts from the same shop carry the same date.</td><td>Add a receipt number or sequence. Compare the proposed names for both files before applying them.</td></tr>
+      <tr><th scope="row"><a href="markdown-on-mac.html">Open Markdown on a Mac</a></th><td>A copied three-column table appears as pipes and hyphens.</td><td>Count three cells in both the header and divider. Check that the table sits outside a code fence.</td></tr>
+    </tbody>
+  </table>
+</div>
+<h2>Quick checks before delivery</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Small tests with observable results">
+  <table>
+    <caption>Small tests with observable results</caption>
+    <thead><tr><th scope="col">Test</th><th scope="col">Input</th><th scope="col">Expected result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Attachment size</th><td>26 MB of attachments in a personal Gmail message</td><td>Above the 25 MB attachment limit. Gmail sends a Drive link, so check the file’s sharing permissions.</td></tr>
+      <tr><th scope="row">Text sort</th><td>Three sequence fields written as <code>002</code>, <code>010</code> and <code>100</code></td><td>With identical prefixes and an ascending text sort, 2 precedes 10 and 10 precedes 100.</td></tr>
+      <tr><th scope="row">Table divider</th><td>A heading row with three cells followed by <code>| --- | --- |</code></td><td>The divider has two cells. Add the third before previewing the table.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Sources for these checks include <a href="https://support.google.com/mail/answer/6584">Gmail attachment limits</a>, <a href="https://www.archives.gov/files/preservation/formats/pdf/naming-and-organizing-files.pdf">National Archives guidance on sequence numbers</a> and the <a href="https://github.github.com/gfm/#tables-extension-">GitHub Flavored Markdown table rules</a>.</p>
+</main>
+<footer><p>Reference notes, last checked 9 December 2026. Some of the tools listed are built by the maintainer of these notes.</p></footer>
+</body>
+</html>
